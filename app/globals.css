@@ -1,0 +1,352 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f2e8;
+  --foreground: #0b1d39;
+  --muted: #7b7163;
+  --accent: #c8a45d;
+  --accent-green: #8fa080;
+  --card-dark: #0b1d39;
+  --card-light: #fffaf0;
+  --navy: #0b1d39;
+  --gold: #c8a45d;
+  --ivory: #f7f2e8;
+  --cream: #fffaf0;
+  --sage: #8fa080;
+  --serif: Georgia, "Times New Roman", serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: Inter, Arial, Helvetica, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-green: var(--accent-green);
+  --color-card-dark: var(--card-dark);
+  --color-card-light: var(--card-light);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(200, 164, 93, 0.13), transparent 28%),
+    radial-gradient(circle at 88% 6%, rgba(11, 29, 57, 0.08), transparent 30%),
+    linear-gradient(135deg, #fffaf0 0%, #f7f2e8 50%, #eee4d3 100%);
+  color: var(--foreground);
+  overflow-x: hidden;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent horizontal overflow on mobile */
+img, video { max-width: 100%; height: auto; }
+
+::selection { background: var(--gold); color: var(--navy); }
+
+/* Hide scrollbar utility */
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+/* ─────────────────── Glassmorphism navbar ─────────────────── */
+.navbar-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(11, 29, 57, 0.55) 0%,
+    rgba(11, 29, 57, 0.42) 100%
+  );
+  border: 1px solid rgba(200, 164, 93, 0.32);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    0 8px 32px rgba(11, 29, 57, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(200, 164, 93, 0.08);
+  isolation: isolate;
+}
+
+.navbar-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.35),
+    rgba(200, 164, 93, 0.18) 45%,
+    rgba(255, 255, 255, 0.05) 70%,
+    rgba(200, 164, 93, 0.22)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.navbar-glass--scrolled {
+  background: linear-gradient(
+    135deg,
+    rgba(11, 29, 57, 0.78) 0%,
+    rgba(11, 29, 57, 0.65) 100%
+  );
+  box-shadow:
+    0 14px 44px rgba(11, 29, 57, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(200, 164, 93, 0.1);
+}
+
+/* Browsers without backdrop-filter still get a readable nav */
+@supports not (backdrop-filter: blur(1px)) {
+  .navbar-glass {
+    background: rgba(11, 29, 57, 0.92);
+  }
+  .navbar-glass--scrolled {
+    background: rgba(11, 29, 57, 0.96);
+  }
+}
+
+/* Logo pill — circular, framed, fits cleanly in the glass nav */
+.logo-pill {
+  background: linear-gradient(135deg, #ffffff 0%, #fff8e8 100%);
+  border: 1.5px solid rgba(200, 164, 93, 0.85);
+  box-shadow:
+    0 4px 18px rgba(11, 29, 57, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 2px rgba(200, 164, 93, 0.15);
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.35s ease;
+}
+
+.logo-pill:hover {
+  transform: scale(1.06) rotate(-2deg);
+  box-shadow:
+    0 8px 26px rgba(11, 29, 57, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 3px rgba(200, 164, 93, 0.28);
+}
+
+/* ─────────────────── Loader animations ─────────────────── */
+@keyframes loaderDot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}
+.loader-dot { animation: loaderDot 1.2s ease-in-out infinite; }
+
+@keyframes loaderSpinner {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.loader-spinner { animation: loaderSpinner 1s linear infinite; }
+
+@keyframes loaderFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(20px, -20px, 0); }
+}
+.loader-float { animation: loaderFloat 8s ease-in-out infinite; }
+
+@keyframes loaderFloat2 {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-25px, 18px, 0); }
+}
+.loader-float-2 { animation: loaderFloat2 10s ease-in-out infinite; }
+
+@keyframes langOverlayIn {
+  from { opacity: 0; backdrop-filter: blur(0px); }
+  to   { opacity: 1; backdrop-filter: blur(18px); }
+}
+.lang-switch-overlay {
+  animation: langOverlayIn 0.35s ease-out;
+}
+
+/* 4-slide looping background for the language popup (24s loop, 6s per slide) */
+@keyframes loaderSlideshow {
+  0%   { opacity: 1; transform: scale(1.10); }
+  25%  { opacity: 1; transform: scale(1.04); }
+  30%  { opacity: 0; transform: scale(1.02); }
+  100% { opacity: 0; transform: scale(1.10); }
+}
+.loader-bg-slide {
+  opacity: 0;
+  animation: loaderSlideshow 24s linear infinite;
+  will-change: opacity, transform;
+  filter: brightness(0.95) saturate(1.05);
+}
+
+/* ─────────────────── Marquee ─────────────────── */
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 20s linear infinite; }
+.animate-marquee-slow { animation: marquee 35s linear infinite; }
+
+/* Gentle floating motion */
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(var(--rotate, 0deg)); } 50% { transform: translateY(-18px) rotate(var(--rotate, 0deg)); } }
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+/* Premium shine */
+@keyframes shine { 0% { transform: translateX(-120%) rotate(18deg); } 100% { transform: translateX(180%) rotate(18deg); } }
+.shine::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  width: 90px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+  animation: shine 5s ease-in-out infinite;
+}
+
+/* Hero real-property 8K background slideshow — exactly 4 selected images, looping nonstop */
+.hero-bg-slide {
+  opacity: 0;
+  transform: scale(1.08);
+  filter: brightness(1.04) contrast(1.12) saturate(1.14);
+  animation: heroSlideshow 24s linear infinite;
+  will-change: opacity, transform, filter;
+}
+
+@keyframes heroSlideshow {
+  0% { opacity: 1; transform: scale(1.10) translate3d(0, 0, 0); filter: brightness(1.04) contrast(1.12) saturate(1.12); }
+  25% { opacity: 1; transform: scale(1.04) translate3d(-1%, -0.8%, 0); filter: brightness(1.12) contrast(1.2) saturate(1.18); }
+  30% { opacity: 0; transform: scale(1.02) translate3d(-1.6%, -1%, 0); }
+  100% { opacity: 0; transform: scale(1.10) translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-slide { animation: none; opacity: 0; }
+  .hero-bg-slide:first-child { opacity: 1; }
+  .loader-bg-slide { animation: none; opacity: 0; }
+  .loader-bg-slide:first-child { opacity: 1; }
+  .loader-float, .loader-float-2, .animate-float { animation: none; }
+}
+
+/* Magnetic button */
+.magnetic-btn { transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+
+/* Grain overlay */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--background); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #b08e4d; }
+
+.card-hover { transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.55s ease; }
+.card-hover:hover { transform: translateY(-10px); box-shadow: 0 30px 80px rgba(11, 29, 57, 0.16); }
+
+.pill-btn { position: relative; overflow: hidden; }
+.pill-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+  border-radius: inherit;
+}
+.pill-btn:hover::before { transform: translateY(0); }
+.pill-btn > * { position: relative; z-index: 1; }
+
+.link-hover { position: relative; }
+.link-hover::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.link-hover:hover::after { width: 100%; }
+
+.map-card iframe { filter: saturate(0.92) contrast(1.02); }
+
+@keyframes dotPulse {
+  0% { opacity: 0.45; transform: scale(0.3); }
+  100% { opacity: 0; transform: scale(2.3); }
+}
+
+@keyframes tooltipFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Cinematic scroll section */
+.cinematic-slide { will-change: transform, opacity, filter; }
+.cinematic-image-layer { will-change: transform, opacity, clip-path; }
+.parallax-strip-row { will-change: transform; }
+
+/* ─────────────────── Mobile polish ─────────────────── */
+@media (max-width: 640px) {
+  /* Tighter base section padding on small screens */
+  .grain::after { opacity: 0.025; }
+  /* Hide custom cursor follower on touch */
+  body { cursor: auto; }
+}
+
+/* iOS safe-area aware fixed bottom marquee */
+@supports (padding: max(0px)) {
+  .safe-bottom {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* Stable anchor scrolling for floating navbar links */
+section[id] {
+  scroll-margin-top: 110px;
+}
+
+/* Prevent first-load overlap inside the virtual tour before GSAP takes over */
+.cinematic-slide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 44px, 0);
+  filter: blur(10px);
+  will-change: transform, opacity, filter;
+}
+.cinematic-slide:first-child {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
+.cinematic-image-layer {
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity, clip-path;
+}
+.cinematic-image-layer:first-child {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (max-width: 640px) {
+  section[id] { scroll-margin-top: 92px; }
+  .cinematic-slide { transform: translate3d(0, 32px, 0); }
+}
